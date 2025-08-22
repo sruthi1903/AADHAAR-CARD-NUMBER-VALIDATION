@@ -1,0 +1,82 @@
+class ass: 
+        global Acn 
+        def fun0(self): 
+                print("\n\t\t\tAssessment-2") 
+                print("------------------------------------------------------------------------") 
+                print("\tName : Sruthi s     Eroll No : 27374   Course : HDFD") 
+                print("------------------------------------------------------------------------") 
+                print("\t\tAadhaar Card Number Validation") 
+                print("------------------------------------------------------------------------") 
+        def fun1(self): 
+ 
+            self.Acn=input("Enter your Aadhaar Card Number (Example 2435 3564 4321):") 
+            if(len(self.Acn)==0): 
+                print('Null input should not be accepted.') 
+                self.fun1() 
+ 
+            if(len(self.Acn)==14): 
+                pass 
+            else: 
+                print('Input must a 14 Digit Number') 
+                self.fun1() 
+ 
+            if(self.Acn[0]=="0" or self.Acn[0]=="1"): 
+                print('First Digit must not be 0 or 1.') 
+                self.fun1() 
+            if(self.Acn[1:4]>="0" or self.Acn[1:4]<="9"): 
+                pass 
+            else: 
+                print('Should Not contain any alphabet or special character.') 
+                self.fun1() 
+            if(" " in self.Acn[4]) and (" " in self.Acn[9]): 
+                pass 
+            else: 
+                print('Should have space at 5th and 10th digit.') 
+                self.fun1() 
+            if(self.Acn[5:9]>="0" or self.Acn[5:9]<="9"): 
+                pass 
+            else: 
+                print('Should Not contain any alphabet or special character.') 
+                self.fun1() 
+ 
+            if(self.Acn[10:14]>"0" or self.Acn[10:14]<="9"): 
+                pass 
+            else: 
+                print('Should Not contain any alphabet or special character.') 
+                self.fun1() 
+            for i in self.Acn: 
+                if(i.isdigit() or i.isspace()): 
+                    pass 
+                else: 
+                    print('Should Not contain any alphabet') 
+                    print("Entered Aadhaar Number {} is WRONG !!!".format(self.Acn)) 
+                    self.fun3() 
+ 
+ 
+ 
+        def fun2(self): 
+            print("------------------------------------------------------------------------") 
+            print("Entered Aadhaar Number {} is CORRECT !!!".format(self.Acn)) 
+            print("------------------------------------------------------------------------") 
+            self.fun3() 
+ 
+        def fun3(self): 
+                self.Run = input('Do you want to run again (Yes/No).') 
+                if(len(self.Run)==0): 
+                    print('Null input error!!') 
+                    self.fun3() 
+                elif(self.Run not in ['y','Y','n','N']): 
+                    print("Input must be 'y','Y','n','N'.") 
+                    self.fun3() 
+                elif(self.Run in ['y','Y']): 
+                    self.fun0() 
+                    self.fun1() 
+                    self.fun2() 
+                    self.fun3() 
+                elif(self.Run in['n','N']): 
+                    print('Program ended!!!') 
+ 
+v=ass() 
+v.fun0() 
+v.fun1() 
+v.fun2()
